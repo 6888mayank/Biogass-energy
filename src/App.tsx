@@ -21,11 +21,9 @@ import CTABand from '@/sections/CTABand';
 import Footer from '@/sections/Footer';
 import FloatingButtons from '@/sections/FloatingButtons';
 import { useRevealOnScroll } from '@/hooks/useReveal';
-import { useDarkMode } from '@/hooks/useDarkMode';
 
 export default function App() {
   useRevealOnScroll();
-  const { dark, toggle } = useDarkMode();
   const [preselection, setPreselection] = useState<{ interest: string; key: number }>({
     interest: '',
     key: 0,
@@ -43,7 +41,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-offwhite dark:bg-forest-900">
+    <div className="min-h-screen bg-offwhite">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-forest-600 focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
@@ -51,7 +49,7 @@ export default function App() {
         Skip to main content
       </a>
 
-      <Navbar dark={dark} onToggleTheme={toggle} />
+      <Navbar />
 
       <main id="main">
         <Hero />

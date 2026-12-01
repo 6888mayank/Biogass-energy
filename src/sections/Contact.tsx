@@ -89,14 +89,14 @@ export default function Contact({ preselectedInterest, preselectKey }: ContactPr
   };
 
   const fieldCls = (hasError: boolean) =>
-    `w-full rounded-2xl border bg-white px-4 py-3 text-sm text-charcoal placeholder:text-charcoal/35 focus:outline-none focus:ring-2 transition-colors dark:bg-forest-800 dark:text-gray-100 dark:placeholder:text-gray-500 ${
+    `w-full rounded-2xl border bg-white px-4 py-3 text-sm text-charcoal placeholder:text-charcoal/35 focus:outline-none focus:ring-2 transition-colors ${
       hasError
         ? 'border-red-400 focus:ring-red-300'
-        : 'border-charcoal/15 focus:border-leaf focus:ring-leaf/40 dark:border-white/15'
+        : 'border-charcoal/15 focus:border-leaf focus:ring-leaf/40'
     }`;
 
   return (
-    <section id="contact" className="section-pad bg-gradient-to-b from-white to-offwhite dark:from-forest-800/40 dark:to-forest-900">
+    <section id="contact" className="section-pad bg-gradient-to-b from-white to-offwhite">
       <div className="container-x">
         <SectionHeading
           eyebrow="Contact"
@@ -111,7 +111,7 @@ export default function Contact({ preselectedInterest, preselectKey }: ContactPr
               <div className="flex h-full flex-col items-center justify-center gap-4 py-16 text-center">
                 <CheckCircle2 size={56} className="text-leaf-dark" aria-hidden="true" />
                 <h3 className="heading-3">Thank you — your enquiry is on its way.</h3>
-                <p className="max-w-sm text-sm text-charcoal/65 dark:text-gray-300">
+                <p className="max-w-sm text-sm text-charcoal/65">
                   Our team will reach out within 1–2 working days. For anything urgent, call us directly.
                 </p>
                 <button onClick={() => setStatus('idle')} className="btn-outline mt-2">
@@ -121,34 +121,34 @@ export default function Contact({ preselectedInterest, preselectKey }: ContactPr
             ) : (
               <form onSubmit={handleSubmit} noValidate className="grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="name" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-charcoal/60 dark:text-gray-300">
+                  <label htmlFor="name" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-charcoal/60">
                     Name *
                   </label>
                   <input id="name" type="text" autoComplete="name" value={form.name} onChange={set('name')} className={fieldCls(!!errors.name)} placeholder="Your full name" aria-invalid={!!errors.name} />
                   {errors.name && <p role="alert" className="mt-1.5 text-xs text-red-500">{errors.name}</p>}
                 </div>
                 <div>
-                  <label htmlFor="company" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-charcoal/60 dark:text-gray-300">
+                  <label htmlFor="company" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-charcoal/60">
                     Company
                   </label>
                   <input id="company" type="text" autoComplete="organization" value={form.company} onChange={set('company')} className={fieldCls(false)} placeholder="Company / organisation" />
                 </div>
                 <div>
-                  <label htmlFor="phone" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-charcoal/60 dark:text-gray-300">
+                  <label htmlFor="phone" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-charcoal/60">
                     Phone *
                   </label>
                   <input id="phone" type="tel" autoComplete="tel" value={form.phone} onChange={set('phone')} className={fieldCls(!!errors.phone)} placeholder="+91 ..." aria-invalid={!!errors.phone} />
                   {errors.phone && <p role="alert" className="mt-1.5 text-xs text-red-500">{errors.phone}</p>}
                 </div>
                 <div>
-                  <label htmlFor="email" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-charcoal/60 dark:text-gray-300">
+                  <label htmlFor="email" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-charcoal/60">
                     Email *
                   </label>
                   <input id="email" type="email" autoComplete="email" value={form.email} onChange={set('email')} className={fieldCls(!!errors.email)} placeholder="you@example.com" aria-invalid={!!errors.email} />
                   {errors.email && <p role="alert" className="mt-1.5 text-xs text-red-500">{errors.email}</p>}
                 </div>
                 <div className="sm:col-span-2">
-                  <label htmlFor="interest" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-charcoal/60 dark:text-gray-300">
+                  <label htmlFor="interest" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-charcoal/60">
                     I&rsquo;m interested in *
                   </label>
                   <select id="interest" value={form.interest} onChange={set('interest')} className={fieldCls(!!errors.interest)} aria-invalid={!!errors.interest}>
@@ -162,14 +162,14 @@ export default function Contact({ preselectedInterest, preselectKey }: ContactPr
                   {errors.interest && <p role="alert" className="mt-1.5 text-xs text-red-500">{errors.interest}</p>}
                 </div>
                 <div className="sm:col-span-2">
-                  <label htmlFor="message" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-charcoal/60 dark:text-gray-300">
+                  <label htmlFor="message" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-charcoal/60">
                     Message
                   </label>
                   <textarea id="message" rows={4} value={form.message} onChange={set('message')} className={fieldCls(false)} placeholder="Tell us about your waste volumes, location or requirements…" />
                 </div>
 
                 {status === 'error' && (
-                  <p role="alert" className="flex items-center gap-2 rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-600 sm:col-span-2 dark:bg-red-500/10 dark:text-red-300">
+                  <p role="alert" className="flex items-center gap-2 rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-600 sm:col-span-2">
                     <AlertCircle size={16} className="shrink-0" aria-hidden="true" />{' '}
                     {errorMessage || 'Something went wrong while sending your enquiry. Please try again or call us.'}
                   </p>
@@ -189,36 +189,36 @@ export default function Contact({ preselectedInterest, preselectKey }: ContactPr
             <div className="reveal card p-7">
               <ul className="flex flex-col gap-5">
                 <li className="flex gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-leaf/[0.12] text-forest-600 dark:bg-leaf/15 dark:text-leaf">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-leaf/[0.12] text-forest-600">
                     <Phone size={19} aria-hidden="true" />
                   </span>
                   <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-charcoal/50 dark:text-gray-400">Phone</h3>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-charcoal/50">Phone</h3>
                     {CONTACT.phones.map((phone) => (
-                      <a key={phone} href={`tel:${phone.replace(/\s/g, '')}`} className="mt-1 block text-sm font-semibold text-charcoal hover:text-forest-600 dark:text-gray-100 dark:hover:text-leaf">
+                      <a key={phone} href={`tel:${phone.replace(/\s/g, '')}`} className="mt-1 block text-sm font-semibold text-charcoal hover:text-forest-600">
                         {phone}
                       </a>
                     ))}
                   </div>
                 </li>
                 <li className="flex gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-leaf/[0.12] text-forest-600 dark:bg-leaf/15 dark:text-leaf">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-leaf/[0.12] text-forest-600">
                     <Mail size={19} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-charcoal/50 dark:text-gray-400">Email</h3>
-                    <a href={`mailto:${CONTACT.email}`} className="mt-1 block break-all text-sm font-semibold text-charcoal hover:text-forest-600 dark:text-gray-100 dark:hover:text-leaf">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-charcoal/50">Email</h3>
+                    <a href={`mailto:${CONTACT.email}`} className="mt-1 block break-all text-sm font-semibold text-charcoal hover:text-forest-600">
                       {CONTACT.email}
                     </a>
                   </div>
                 </li>
                 <li className="flex gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-leaf/[0.12] text-forest-600 dark:bg-leaf/15 dark:text-leaf">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-leaf/[0.12] text-forest-600">
                     <MapPin size={19} aria-hidden="true" />
                   </span>
                   <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-charcoal/50 dark:text-gray-400">Address</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-charcoal dark:text-gray-100">{CONTACT.address}</p>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-charcoal/50">Address</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-charcoal">{CONTACT.address}</p>
                   </div>
                 </li>
               </ul>
@@ -239,7 +239,7 @@ export default function Contact({ preselectedInterest, preselectKey }: ContactPr
             </div>
 
             {/* Map placeholder — replace src with a real Google Maps embed when ready */}
-            <div className="reveal relative flex-1 overflow-hidden rounded-3xl bg-forest-600/[0.08] ring-1 ring-forest-600/10 dark:bg-white/5 dark:ring-white/10" style={{ minHeight: 260 }}>
+            <div className="reveal relative flex-1 overflow-hidden rounded-3xl bg-forest-600/[0.08] ring-1 ring-forest-600/10" style={{ minHeight: 260 }}>
               <iframe
                 title="Ecoflame Biopower location — Jaunpur, Uttar Pradesh"
                 src="https://www.google.com/maps?q=Mariahun,%20Jaunpur,%20Uttar%20Pradesh%20222161&output=embed"

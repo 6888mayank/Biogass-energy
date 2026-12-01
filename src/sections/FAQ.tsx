@@ -33,7 +33,7 @@ export default function FAQ() {
   const [open, setOpen] = useState<number>(0);
 
   return (
-    <section id="faq" className="section-pad bg-white dark:bg-forest-800/40">
+    <section id="faq" className="section-pad bg-white">
       <div className="container-x">
         <SectionHeading eyebrow="FAQ" title="Frequently asked questions" />
 
@@ -51,7 +51,7 @@ export default function FAQ() {
                   aria-expanded={isOpen}
                   className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
                 >
-                  <span className="text-sm font-semibold text-charcoal dark:text-gray-100">{faq.q}</span>
+                  <span className="text-sm font-semibold text-charcoal">{faq.q}</span>
                   <ChevronDown
                     size={18}
                     aria-hidden="true"
@@ -63,7 +63,7 @@ export default function FAQ() {
                   style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-6 pb-5 text-sm leading-relaxed text-charcoal/70 dark:text-gray-300">{faq.a}</p>
+                    <p className="px-6 pb-5 text-sm leading-relaxed text-charcoal/70">{faq.a}</p>
                   </div>
                 </div>
               </div>

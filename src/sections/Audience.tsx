@@ -13,7 +13,7 @@ const AUDIENCES = [
 
 export default function Audience() {
   return (
-    <section id="who-we-serve" className="section-pad bg-offwhite dark:bg-forest-900">
+    <section id="who-we-serve" className="section-pad bg-offwhite">
       <div className="container-x">
         <SectionHeading
           eyebrow="Who We Serve"
@@ -28,10 +28,10 @@ export default function Audience() {
               className="reveal card card-hover flex items-center gap-4 p-5"
               style={{ ['--reveal-delay' as string]: `${i * 60}ms` }}
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-leaf/[0.12] text-forest-600 dark:bg-leaf/15 dark:text-leaf">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-leaf/[0.12] text-forest-600">
                 <Icon size={21} aria-hidden="true" />
               </span>
-              <span className="text-sm font-semibold leading-snug text-charcoal dark:text-gray-100">{label}</span>
+              <span className="text-sm font-semibold leading-snug text-charcoal">{label}</span>
             </li>
           ))}
           <li

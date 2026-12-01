@@ -8,20 +8,20 @@ const BADGES = [
 
 export default function About() {
   return (
-    <section id="about" className="section-pad bg-offwhite dark:bg-forest-900">
+    <section id="about" className="section-pad bg-offwhite">
       <div className="container-x">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Story column */}
           <div className="reveal">
             <span className="eyebrow">About Us</span>
             <h2 className="heading-2">An emerging force in India&rsquo;s waste-to-wealth movement</h2>
-            <p className="mt-5 leading-relaxed text-charcoal/75 dark:text-gray-300">
+            <p className="mt-5 leading-relaxed text-charcoal/75">
               Ecoflame Biopower Private Limited is an emerging manufacturing enterprise focused on non-hazardous waste
               treatment, responsible disposal and sustainable material recovery. From our base in Jaunpur, Uttar
               Pradesh, we are building operations that convert what others discard into energy, fertilizer and raw
               materials.
             </p>
-            <p className="mt-4 leading-relaxed text-charcoal/75 dark:text-gray-300">
+            <p className="mt-4 leading-relaxed text-charcoal/75">
               Beyond the plant gate, our work creates local employment, strengthens regional waste infrastructure and
               contributes directly to India&rsquo;s circular economy — keeping valuable resources in use and out of
               landfills.
@@ -31,7 +31,7 @@ export default function About() {
               {BADGES.map(({ icon: Icon, label }) => (
                 <li
                   key={label}
-                  className="inline-flex items-center gap-2 rounded-full bg-forest-600/[0.08] px-4 py-2 text-xs font-semibold text-forest-600 ring-1 ring-forest-600/15 dark:bg-leaf/10 dark:text-leaf-light dark:ring-leaf/25"
+                  className="inline-flex items-center gap-2 rounded-full bg-forest-600/[0.08] px-4 py-2 text-xs font-semibold text-forest-600 ring-1 ring-forest-600/15"
                 >
                   <Icon size={14} aria-hidden="true" /> {label}
                 </li>
@@ -48,7 +48,7 @@ export default function About() {
               <div className="absolute right-0 top-0 h-24 w-24 rounded-bl-[80px] bg-leaf/10" aria-hidden="true" />
               <Eye className="text-copper-500" size={30} aria-hidden="true" />
               <h3 className="heading-3 mt-4">Vision</h3>
-              <p className="mt-2 text-sm leading-relaxed text-charcoal/70 dark:text-gray-300">
+              <p className="mt-2 text-sm leading-relaxed text-charcoal/70">
                 To become a trusted sustainable waste management enterprise, transforming waste into valuable resources
                 while promoting environmental protection and responsible industrial growth.
               </p>
@@ -61,7 +61,7 @@ export default function About() {
               <div className="absolute right-0 top-0 h-24 w-24 rounded-bl-[80px] bg-copper-100/50" aria-hidden="true" />
               <Target className="text-forest-500" size={30} aria-hidden="true" />
               <h3 className="heading-3 mt-4">Mission</h3>
-              <p className="mt-2 text-sm leading-relaxed text-charcoal/70 dark:text-gray-300">
+              <p className="mt-2 text-sm leading-relaxed text-charcoal/70">
                 To establish efficient waste treatment and resource recovery operations through responsible
                 manufacturing practices, environmental compliance, resource conservation and sustainable business
                 development.

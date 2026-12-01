@@ -31,7 +31,7 @@ function MarketChart({
     <div ref={ref} className="reveal card p-7">
       <div className="flex items-start justify-between gap-3">
         <h3 className="heading-3 text-lg">{title}</h3>
-        <span className="inline-flex items-center gap-1 rounded-full bg-leaf/[0.12] px-3 py-1 text-xs font-bold text-leaf-dark dark:text-leaf-light">
+        <span className="inline-flex items-center gap-1 rounded-full bg-leaf/[0.12] px-3 py-1 text-xs font-bold text-leaf-dark">
           <TrendingUp size={13} aria-hidden="true" /> CAGR {cagr}
         </span>
       </div>
@@ -39,7 +39,7 @@ function MarketChart({
       <div className="mt-6 flex h-48 items-end gap-6" role="img" aria-label={`${title} growth chart`}>
         {bars.map((bar, i) => (
           <div key={bar.label} className="flex flex-1 flex-col items-center gap-2">
-            <span className="text-xs font-bold text-forest-600 dark:text-leaf-light">
+            <span className="text-xs font-bold text-forest-600">
               {unit}
               {bar.value.toLocaleString('en-US')}
             </span>
@@ -52,7 +52,7 @@ function MarketChart({
                 }}
               />
             </div>
-            <span className="text-[11px] font-medium text-charcoal/60 dark:text-gray-400">{bar.label}</span>
+            <span className="text-[11px] font-medium text-charcoal/60">{bar.label}</span>
           </div>
         ))}
       </div>
@@ -62,7 +62,7 @@ function MarketChart({
 
 export default function Market() {
   return (
-    <section id="market" className="section-pad bg-white dark:bg-forest-800/40">
+    <section id="market" className="section-pad bg-white">
       <div className="container-x">
         <SectionHeading
           eyebrow="Market Opportunity"
@@ -98,10 +98,10 @@ export default function Market() {
           <div className="reveal card flex flex-col justify-between p-7">
             <div>
               <span className="eyebrow">Global market</span>
-              <p className="font-display text-3xl font-bold text-forest-600 dark:text-leaf-light">
+              <p className="font-display text-3xl font-bold text-forest-600">
                 <AnimatedCounter target={1.93} prefix="$" decimals={2} suffix="T" duration={1800} />
               </p>
-              <p className="mt-1 text-sm text-charcoal/60 dark:text-gray-400">
+              <p className="mt-1 text-sm text-charcoal/60">
                 projected by 2031, up from $1.35T in 2025
               </p>
             </div>
@@ -110,7 +110,7 @@ export default function Market() {
               <p className="font-display text-3xl font-bold text-copper-500">
                 <AnimatedCounter target={18.94} prefix="$" decimals={2} suffix="B" duration={1800} />
               </p>
-              <p className="mt-1 text-sm text-charcoal/60 dark:text-gray-400">
+              <p className="mt-1 text-sm text-charcoal/60">
                 projected by 2031, up from $13.58B in 2025
               </p>
             </div>
@@ -122,7 +122,7 @@ export default function Market() {
             </h3>
             <ul className="mt-5 flex flex-col gap-3">
               {DRIVERS.map((driver) => (
-                <li key={driver} className="flex items-start gap-3 text-sm text-charcoal/75 dark:text-gray-300">
+                <li key={driver} className="flex items-start gap-3 text-sm text-charcoal/75">
                   <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-leaf" aria-hidden="true" />
                   {driver}
                 </li>
@@ -131,7 +131,7 @@ export default function Market() {
           </div>
         </div>
 
-        <p className="reveal mt-8 text-center text-xs italic text-charcoal/50 dark:text-gray-400">
+        <p className="reveal mt-8 text-center text-xs italic text-charcoal/50">
           Source: market estimates as per company pitch deck.
         </p>
       </div>

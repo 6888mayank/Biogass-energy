@@ -59,7 +59,7 @@ export default function Products({ onEnquire }: ProductsProps) {
   };
 
   return (
-    <section id="products" className="section-pad bg-white dark:bg-forest-800/40">
+    <section id="products" className="section-pad bg-white">
       <div className="container-x">
         <SectionHeading
           eyebrow="Products & Services"
@@ -77,7 +77,7 @@ export default function Products({ onEnquire }: ProductsProps) {
               style={{ ['--reveal-delay' as string]: `${i * 90}ms` }}
             >
               <div className="flex items-center justify-between">
-                <span className="flex h-13 w-13 items-center justify-center rounded-2xl bg-forest-600/[0.08] text-forest-600 dark:bg-leaf/10 dark:text-leaf">
+                <span className="flex h-13 w-13 items-center justify-center rounded-2xl bg-forest-600/[0.08] text-forest-600">
                   <Icon size={24} aria-hidden="true" />
                 </span>
                 <span className="rounded-full bg-copper-100/60 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-copper-600">
@@ -85,7 +85,7 @@ export default function Products({ onEnquire }: ProductsProps) {
                 </span>
               </div>
               <h3 className="heading-3 mt-5 text-lg">{title}</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-charcoal/65 dark:text-gray-300">{text}</p>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-charcoal/65">{text}</p>
               <button onClick={() => enquire(interest)} className="btn-outline mt-6 w-full !py-2.5">
                 <Handshake size={15} /> Enquire
               </button>
@@ -93,7 +93,7 @@ export default function Products({ onEnquire }: ProductsProps) {
           ))}
         </div>
 
-        <h3 className="reveal mt-16 text-center font-display text-xl font-bold text-forest-600 dark:text-forest-100">
+        <h3 className="reveal mt-16 text-center font-display text-xl font-bold text-forest-600">
           Services
         </h3>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -110,14 +110,14 @@ export default function Products({ onEnquire }: ProductsProps) {
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-copper-100/60 text-copper-500 transition-transform duration-300 group-hover:scale-110">
                   <Icon size={19} aria-hidden="true" />
                 </span>
-                <span className="flex-1 text-sm font-semibold text-charcoal dark:text-gray-100">{label}</span>
-                <ArrowRight size={15} className="shrink-0 text-charcoal/30 transition-all group-hover:translate-x-1 group-hover:text-forest-600 dark:text-gray-500 dark:group-hover:text-leaf" aria-hidden="true" />
+                <span className="flex-1 text-sm font-semibold text-charcoal">{label}</span>
+                <ArrowRight size={15} className="shrink-0 text-charcoal/30 transition-all group-hover:translate-x-1 group-hover:text-forest-600" aria-hidden="true" />
               </button>
             </li>
           ))}
         </ul>
 
-        <p className="reveal mt-10 text-center text-xs italic text-charcoal/50 dark:text-gray-400">
+        <p className="reveal mt-10 text-center text-xs italic text-charcoal/50">
           Products and services are proposed offerings.
         </p>
       </div>

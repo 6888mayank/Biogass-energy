@@ -40,7 +40,7 @@ const COLUMNS = ['Traditional Collectors', 'Scrap Traders', 'Organized Processor
 function LevelMark({ level }: { level: Level }) {
   if (level === 'yes')
     return (
-      <span className="inline-flex items-center gap-1 text-leaf-dark dark:text-leaf-light">
+      <span className="inline-flex items-center gap-1 text-leaf-dark">
         <Check size={17} aria-hidden="true" />
         <span className="sr-only">Yes</span>
       </span>
@@ -55,10 +55,10 @@ function LevelMark({ level }: { level: Level }) {
     );
   if (level === 'limited')
     return (
-      <span className="text-[11px] font-semibold text-navy-accent dark:text-sky-300">Limited</span>
+      <span className="text-[11px] font-semibold text-navy-accent">Limited</span>
     );
   return (
-    <span className="text-charcoal/30 dark:text-gray-500" aria-label="Not offered">
+    <span className="text-charcoal/30" aria-label="Not offered">
       —
     </span>
   );
@@ -66,7 +66,7 @@ function LevelMark({ level }: { level: Level }) {
 
 export default function WhyUs() {
   return (
-    <section id="why-us" className="section-pad bg-gradient-to-b from-offwhite to-white dark:from-forest-900 dark:to-forest-800/40">
+    <section id="why-us" className="section-pad bg-gradient-to-b from-offwhite to-white">
       <div className="container-x">
         <SectionHeading
           eyebrow="Why Ecoflame"
@@ -84,20 +84,20 @@ export default function WhyUs() {
                 <Icon size={24} aria-hidden="true" />
               </span>
               <h3 className="heading-3 mt-5 text-base">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-charcoal/65 dark:text-gray-300">{text}</p>
+              <p className="mt-2 text-sm leading-relaxed text-charcoal/65">{text}</p>
             </article>
           ))}
         </div>
 
         {/* Comparison table */}
         <div className="reveal mt-16 overflow-x-auto rounded-3xl shadow-soft">
-          <table className="w-full min-w-[720px] border-collapse bg-white text-left dark:bg-forest-800">
+          <table className="w-full min-w-[720px] border-collapse bg-white text-left">
             <caption className="sr-only">
               Comparison of traditional collectors, scrap traders, organized processors and Ecoflame Biopower
             </caption>
             <thead>
               <tr>
-                <th scope="col" className="rounded-tl-3xl px-6 py-5 text-xs font-bold uppercase tracking-widest text-charcoal/50 dark:text-gray-400">
+                <th scope="col" className="rounded-tl-3xl px-6 py-5 text-xs font-bold uppercase tracking-widest text-charcoal/50">
                   Capability
                 </th>
                 {COLUMNS.map((col, i) => (
@@ -107,7 +107,7 @@ export default function WhyUs() {
                     className={`px-6 py-5 text-center text-xs font-bold uppercase tracking-widest ${
                       i === COLUMNS.length - 1
                         ? 'rounded-tr-3xl bg-forest-600 text-white'
-                        : 'text-charcoal/60 dark:text-gray-300'
+                        : 'text-charcoal/60'
                     }`}
                   >
                     {col}
@@ -119,18 +119,18 @@ export default function WhyUs() {
               {COMPARISON.map(({ feature, levels }, rowIdx) => (
                 <tr
                   key={feature}
-                  className={`border-t border-charcoal/[0.06] dark:border-white/10 ${
-                    rowIdx % 2 === 1 ? 'bg-offwhite/60 dark:bg-white/[0.04]' : ''
+                  className={`border-t border-charcoal/[0.06] ${
+                    rowIdx % 2 === 1 ? 'bg-offwhite/60' : ''
                   }`}
                 >
-                  <th scope="row" className="px-6 py-4 text-sm font-semibold text-charcoal dark:text-gray-100">
+                  <th scope="row" className="px-6 py-4 text-sm font-semibold text-charcoal">
                     {feature}
                   </th>
                   {levels.map((level, i) => (
                     <td
                       key={i}
                       className={`px-6 py-4 text-center ${
-                        i === levels.length - 1 ? 'bg-forest-600/[0.08] dark:bg-leaf/10' : ''
+                        i === levels.length - 1 ? 'bg-forest-600/[0.08]' : ''
                       }`}
                     >
                       <LevelMark level={level} />

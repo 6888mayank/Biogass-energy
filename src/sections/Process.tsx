@@ -68,7 +68,7 @@ export default function Process() {
   const { ref: flowRef, inView: flowVisible } = useInView<HTMLDivElement>(0.2);
 
   return (
-    <section id="process" className="section-pad bg-offwhite dark:bg-forest-900">
+    <section id="process" className="section-pad bg-offwhite">
       <div className="container-x">
         <SectionHeading
           eyebrow="Our Process"
@@ -84,13 +84,13 @@ export default function Process() {
         {/* Desktop: horizontal flow */}
         <div ref={flowRef} className="relative mt-16 hidden lg:block">
           {/* Connecting lines that draw on scroll (Row 1 and Row 2) */}
-          <div aria-hidden="true" className="absolute left-[12.5%] right-[12.5%] top-8 h-0.5 overflow-hidden bg-forest-600/[0.12] dark:bg-white/10">
+          <div aria-hidden="true" className="absolute left-[12.5%] right-[12.5%] top-8 h-0.5 overflow-hidden bg-forest-600/[0.12]">
             <div
               className="h-full bg-gradient-to-r from-leaf to-lime-accent transition-all duration-[1400ms] ease-out"
               style={{ width: flowVisible ? '100%' : '0%' }}
             />
           </div>
-          <div aria-hidden="true" className="absolute left-[12.5%] right-[12.5%] top-[214px] h-0.5 overflow-hidden bg-forest-600/[0.12] dark:bg-white/10">
+          <div aria-hidden="true" className="absolute left-[12.5%] right-[12.5%] top-[214px] h-0.5 overflow-hidden bg-forest-600/[0.12]">
             <div
               className="h-full bg-gradient-to-r from-leaf to-lime-accent transition-all delay-300 duration-[1400ms] ease-out"
               style={{ width: flowVisible ? '100%' : '0%' }}
@@ -110,10 +110,10 @@ export default function Process() {
                   style={{ ['--reveal-delay' as string]: `${i * 70}ms` }}
                 >
                   <span
-                    className={`relative z-10 flex h-16 w-16 items-center justify-center rounded-full ring-4 ring-offwhite transition-colors duration-300 dark:ring-forest-900 ${
+                    className={`relative z-10 flex h-16 w-16 items-center justify-center rounded-full ring-4 ring-offwhite transition-colors duration-300 ${
                       open
                         ? 'bg-forest-600 text-leaf-light'
-                        : 'bg-white text-forest-600 shadow-soft dark:bg-forest-800 dark:text-leaf'
+                        : 'bg-white text-forest-600 shadow-soft'
                     }`}
                   >
                     <Icon size={24} aria-hidden="true" />
@@ -121,7 +121,7 @@ export default function Process() {
                       {i + 1}
                     </span>
                   </span>
-                  <span className="mt-3 text-sm font-semibold text-charcoal dark:text-gray-100">{title}</span>
+                  <span className="mt-3 text-sm font-semibold text-charcoal">{title}</span>
                   <ChevronDown
                     size={15}
                     aria-hidden="true"
@@ -145,7 +145,7 @@ export default function Process() {
 
         {/* Mobile: vertical stepper */}
         <ol className="relative mt-12 flex flex-col gap-4 lg:hidden">
-          <div aria-hidden="true" className="absolute bottom-6 left-[27px] top-6 w-0.5 bg-forest-600/[0.12] dark:bg-white/10" />
+          <div aria-hidden="true" className="absolute bottom-6 left-[27px] top-6 w-0.5 bg-forest-600/[0.12]" />
           {STEPS.map(({ icon: Icon, title, text }, i) => {
             const open = openStep === i;
             return (
@@ -153,13 +153,13 @@ export default function Process() {
                 <button
                   onClick={() => setOpenStep(open ? -1 : i)}
                   aria-expanded={open}
-                  className={`flex w-full items-center gap-4 rounded-3xl bg-white p-4 text-left shadow-soft transition-all dark:bg-forest-800 ${
+                  className={`flex w-full items-center gap-4 rounded-3xl bg-white p-4 text-left shadow-soft transition-all ${
                     open ? 'ring-2 ring-leaf' : ''
                   }`}
                 >
                   <span
                     className={`relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${
-                      open ? 'bg-forest-600 text-leaf-light' : 'bg-forest-600/10 text-forest-600 dark:bg-leaf/15 dark:text-leaf'
+                      open ? 'bg-forest-600 text-leaf-light' : 'bg-forest-600/10 text-forest-600'
                     }`}
                   >
                     <Icon size={20} aria-hidden="true" />
@@ -168,7 +168,7 @@ export default function Process() {
                     <span className="block text-[11px] font-bold uppercase tracking-widest text-copper-500">
                       Step {i + 1}
                     </span>
-                    <span className="block text-sm font-semibold text-charcoal dark:text-gray-100">{title}</span>
+                    <span className="block text-sm font-semibold text-charcoal">{title}</span>
                   </span>
                   <ChevronDown
                     size={17}
@@ -177,7 +177,7 @@ export default function Process() {
                   />
                 </button>
                 {open && (
-                  <p className="mt-2 rounded-2xl bg-forest-600/5 px-5 py-4 text-sm leading-relaxed text-charcoal/75 dark:bg-white/5 dark:text-gray-300">
+                  <p className="mt-2 rounded-2xl bg-forest-600/5 px-5 py-4 text-sm leading-relaxed text-charcoal/75">
                     {text}
                   </p>
                 )}

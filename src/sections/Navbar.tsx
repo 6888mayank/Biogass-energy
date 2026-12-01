@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, X, Moon, Sun, ArrowRight } from 'lucide-react';
+import { Menu, X, ArrowRight } from 'lucide-react';
 import Logo from '@/components/Logo';
 import { useScrollSpy, useScrolled, scrollToId } from '@/hooks/useScroll';
 
@@ -15,12 +15,7 @@ const LINKS = [
   { id: 'contact', label: 'Contact' },
 ];
 
-interface NavbarProps {
-  dark: boolean;
-  onToggleTheme: () => void;
-}
-
-export default function Navbar({ dark, onToggleTheme }: NavbarProps) {
+export default function Navbar() {
   const [open, setOpen] = useState(false);
   const scrolled = useScrolled(24);
   const active = useScrollSpy(LINKS.map((l) => l.id));
@@ -34,7 +29,7 @@ export default function Navbar({ dark, onToggleTheme }: NavbarProps) {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-offwhite/90 shadow-soft backdrop-blur-lg dark:bg-forest-900/90'
+          ? 'bg-offwhite/90 shadow-soft backdrop-blur-lg'
           : 'bg-forest-800/30 backdrop-blur-sm'
       }`}
     >
@@ -46,8 +41,8 @@ export default function Navbar({ dark, onToggleTheme }: NavbarProps) {
             const isActive = active === link.id;
             const linkCls = scrolled
               ? isActive
-                ? 'bg-forest-600/10 text-forest-600 dark:bg-leaf/15 dark:text-leaf'
-                : 'text-charcoal/80 hover:text-forest-600 dark:text-gray-200 dark:hover:text-leaf'
+                ? 'bg-forest-600/10 text-forest-600'
+                : 'text-charcoal/80 hover:text-forest-600'
               : isActive
                 ? 'bg-white/15 text-leaf-light'
                 : 'text-white/85 hover:text-white';
@@ -66,18 +61,6 @@ export default function Navbar({ dark, onToggleTheme }: NavbarProps) {
         </ul>
 
         <div className="flex items-center gap-2">
-          <button
-            onClick={onToggleTheme}
-            className={`rounded-full p-2.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-leaf ${
-              scrolled
-                ? 'text-charcoal/75 hover:bg-forest-600/10 hover:text-forest-600 dark:text-gray-200 dark:hover:text-leaf'
-                : 'text-white/85 hover:bg-white/15 hover:text-white'
-            }`}
-            aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-          >
-            {dark ? <Sun size={19} /> : <Moon size={19} />}
-          </button>
-
           <button onClick={() => go('contact')} className="btn-primary hidden !py-2.5 !text-[13px] md:inline-flex">
             Get a Quote <ArrowRight size={16} />
           </button>
@@ -85,7 +68,7 @@ export default function Navbar({ dark, onToggleTheme }: NavbarProps) {
           <button
             onClick={() => setOpen((o) => !o)}
             className={`rounded-full p-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-leaf xl:hidden ${
-              scrolled ? 'text-forest-600 dark:text-gray-100' : 'text-white'
+              scrolled ? 'text-forest-600' : 'text-white'
             }`}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
@@ -96,16 +79,14 @@ export default function Navbar({ dark, onToggleTheme }: NavbarProps) {
       </nav>
 
       {open && (
-        <div className="border-t border-forest-600/10 bg-offwhite/95 backdrop-blur-lg dark:border-white/10 dark:bg-forest-900/95 xl:hidden">
+        <div className="border-t border-forest-600/10 bg-offwhite/95 backdrop-blur-lg xl:hidden">
           <ul className="container-x flex flex-col gap-1 py-4">
             {LINKS.map((link) => (
               <li key={link.id}>
                 <button
                   onClick={() => go(link.id)}
                   className={`w-full rounded-xl px-4 py-2.5 text-left text-sm font-medium ${
-                    active === link.id
-                      ? 'bg-forest-600/10 text-forest-600 dark:bg-leaf/15 dark:text-leaf'
-                      : 'text-charcoal/80 dark:text-gray-200'
+                    active === link.id ? 'bg-forest-600/10 text-forest-600' : 'text-charcoal/80'
                   }`}
                 >
                   {link.label}

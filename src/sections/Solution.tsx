@@ -58,7 +58,7 @@ export default function Solution() {
         </div>
       </div>
 
-      <CurvedDivider className="text-offwhite dark:text-forest-900" />
+      <CurvedDivider className="text-offwhite" />
     </section>
   );
 }

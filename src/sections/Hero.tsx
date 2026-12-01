@@ -92,7 +92,7 @@ export default function Hero() {
       {/* Curved divider into next section */}
       <svg
         aria-hidden="true"
-        className="absolute bottom-0 left-0 h-[54px] w-full text-offwhite dark:text-forest-900 md:h-[80px]"
+        className="absolute bottom-0 left-0 h-[54px] w-full text-offwhite md:h-[80px]"
         viewBox="0 0 1440 90"
         preserveAspectRatio="none"
         fill="currentColor"

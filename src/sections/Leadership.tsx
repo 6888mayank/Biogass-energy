@@ -17,7 +17,7 @@ const TEAM = [
 
 export default function Leadership() {
   return (
-    <section id="leadership" className="section-pad bg-offwhite dark:bg-forest-900">
+    <section id="leadership" className="section-pad bg-offwhite">
       <div className="container-x">
         <SectionHeading eyebrow="Leadership" title="The people behind Ecoflame" />
 
@@ -38,7 +38,7 @@ export default function Leadership() {
                   href={member.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-forest-600/[0.08] px-4 py-2 text-xs font-semibold text-forest-600 transition-colors hover:bg-forest-600 hover:text-white dark:bg-leaf/10 dark:text-leaf"
+                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-forest-600/[0.08] px-4 py-2 text-xs font-semibold text-forest-600 transition-colors hover:bg-forest-600 hover:text-white"
                   aria-label={`${member.name} on LinkedIn`}
                 >
                   <Linkedin size={14} aria-hidden="true" /> LinkedIn

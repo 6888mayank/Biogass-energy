@@ -32,13 +32,13 @@ export default function Investment() {
   const { ref, inView: shown } = useInView<HTMLDivElement>(0.3);
 
   return (
-    <section id="investment" className="section-pad bg-white dark:bg-forest-800/40">
+    <section id="investment" className="section-pad bg-white">
       <div className="container-x">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="reveal">
             <span className="eyebrow">Investment / Fund Utilisation</span>
             <h2 className="heading-2">Where every rupee goes</h2>
-            <p className="mt-4 leading-relaxed text-charcoal/70 dark:text-gray-300">
+            <p className="mt-4 leading-relaxed text-charcoal/70">
               Capital is allocated with maximum weight on the core treatment and recovery machinery — the heart of the
               waste-to-wealth operation — while ring-fencing funds for compliance, safety and people.
             </p>
@@ -51,8 +51,8 @@ export default function Investment() {
                     style={{ backgroundColor: slice.color }}
                     aria-hidden="true"
                   />
-                  <span className="flex-1 text-charcoal/80 dark:text-gray-200">{slice.label}</span>
-                  <span className="font-bold text-forest-600 dark:text-leaf-light">{slice.value}%</span>
+                  <span className="flex-1 text-charcoal/80">{slice.label}</span>
+                  <span className="font-bold text-forest-600">{slice.value}%</span>
                 </li>
               ))}
             </ul>
@@ -61,7 +61,7 @@ export default function Investment() {
           <div ref={ref} className="reveal mx-auto flex max-w-md items-center justify-center">
             <div className="relative">
               <svg width="300" height="300" viewBox="0 0 200 200" role="img" aria-label="Donut chart of fund allocation">
-                <circle cx="100" cy="100" r={R} fill="none" className="stroke-forest-600/10 dark:stroke-white/10" strokeWidth="26" />
+                <circle cx="100" cy="100" r={R} fill="none" className="stroke-forest-600/10" strokeWidth="26" />
                 {SLICES.map((slice, i) => {
                   const { dashArray, offset } = arc(slice, i);
                   return (
@@ -86,8 +86,8 @@ export default function Investment() {
                 })}
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                <span className="font-display text-4xl font-bold text-forest-600 dark:text-leaf-light">100%</span>
-                <span className="text-xs font-semibold uppercase tracking-widest text-charcoal/50 dark:text-gray-400">
+                <span className="font-display text-4xl font-bold text-forest-600">100%</span>
+                <span className="text-xs font-semibold uppercase tracking-widest text-charcoal/50">
                   Utilisation
                 </span>
               </div>

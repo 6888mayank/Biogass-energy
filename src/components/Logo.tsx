@@ -54,14 +54,14 @@ export default function Logo({ className = '', compact = false, inverted = false
         <span className="leading-none">
           <span
             className={`block font-body text-lg font-extrabold tracking-[0.06em] transition-colors ${
-              inverted ? 'text-white' : 'text-forest-600 dark:text-forest-100'
+              inverted ? 'text-white' : 'text-forest-600'
             }`}
           >
             ECOFLAME
           </span>
           <span
             className={`mt-1 flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.2em] transition-colors ${
-              inverted ? 'text-leaf-light' : 'text-leaf-dark dark:text-leaf'
+              inverted ? 'text-leaf-light' : 'text-leaf-dark'
             }`}
           >
             <span className="h-px w-2.5 bg-current opacity-70" aria-hidden="true" />

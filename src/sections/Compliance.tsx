@@ -36,7 +36,7 @@ const ITEMS = [
 
 export default function Compliance() {
   return (
-    <section id="compliance" className="section-pad bg-white dark:bg-forest-800/40">
+    <section id="compliance" className="section-pad bg-white">
       <div className="container-x">
         <SectionHeading
           eyebrow="Compliance & Technical Support"
@@ -51,12 +51,12 @@ export default function Compliance() {
               className="reveal card card-hover flex gap-4 p-6"
               style={{ ['--reveal-delay' as string]: `${i * 60}ms` }}
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-navy-accent/[0.08] text-navy-accent dark:bg-white/10 dark:text-sky-300">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-navy-accent/[0.08] text-navy-accent">
                 <Icon size={21} aria-hidden="true" />
               </span>
               <div>
-                <h3 className="text-sm font-bold text-charcoal dark:text-gray-100">{title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-charcoal/65 dark:text-gray-300">{text}</p>
+                <h3 className="text-sm font-bold text-charcoal">{title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-charcoal/65">{text}</p>
               </div>
             </article>
           ))}
